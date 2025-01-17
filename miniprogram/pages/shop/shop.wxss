@@ -1,0 +1,139 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.search-box {
+  margin-bottom: 20px;
+  width:100%; /* Adjust the width as needed */
+  padding: 5px; /* Adjust the padding as needed */
+  border: 1px solid #faf6f6;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 100%; /* Make the input take the full width of the search box */
+  height: 20px; /* Adjust the height as needed */
+  padding: 5px; /* Adjust the padding as needed */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px; /* Adjust the font size as needed */
+}
+
+.search-box .discussion-image {
+  width: 20px; /* Adjust the size of the image */
+  height: 20px; /* Adjust the size of the image */
+  margin-right: 5px;
+}
+.discussion-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.discussion-module {
+  width: calc(50% - 10px); /* 两列布局，每个模块占50%宽度，减去间隙 */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.second-row-first .discussion-image {
+  margin-bottom: 10px; /* 调整第二行照片与按钮之间的间距 */
+}
+.discussion-image {
+  width: 100%;
+  height: 180px; /* 调整图片高度以适应屏幕 */
+  object-fit: cover;
+}
+
+.discussion-info {
+  padding: 10px;
+  flex: 1;
+}
+
+.discussion-title {
+  font-size: 14px; /* 调整字体大小 */
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.discussion-description {
+  font-size: 12px; /* 调整字体大小 */
+  color: #666;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.join-button, .like-button {
+  flex: 1;
+  margin: 0 5px;
+  height: 35px; /* Adjust button height */
+  line-height: 35px;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  background-color: #e3e4e6;
+  color: rgb(8, 7, 7);
+  font-size: 1px; /* Adjust font size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row; /* Ensure horizontal layout */
+}
+
+.like-button {
+  background-color: #FFCC00;
+}
+
+.button-icon {
+  width: 60px;  /* 图标的宽度 */
+  height: 40px; /* 图标的高度 */
+  margin-right: 2px; /* 图标与文字之间的间距 */
+  margin-top: 2px; /* 图标与按钮顶部的间距 */
+  margin-left: 2px; /* 图标与按钮左侧的间距 */
+}
+
+.post-discussion-module {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-discussion-module input {
+  flex: 2;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.post-discussion-module button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  background-color: #f5f2f2;
+  color: rgb(15, 15, 15);
+  font-size: 14px;
+  padding: 0 10px;
+}
+
+.button-icon {
+  margin-right: 5px; /* Adjust the spacing between the icon and the text */
+}

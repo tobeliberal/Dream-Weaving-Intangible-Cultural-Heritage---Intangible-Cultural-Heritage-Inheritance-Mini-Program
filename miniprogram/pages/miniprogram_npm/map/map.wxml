@@ -1,0 +1,3 @@
+<view class="container">
+  <map id="map" longitude="104.195397" latitude="35.86166" scale="5" style="width: 100%; height: 600px;" markers="{{markers}}"></map>
+</view>

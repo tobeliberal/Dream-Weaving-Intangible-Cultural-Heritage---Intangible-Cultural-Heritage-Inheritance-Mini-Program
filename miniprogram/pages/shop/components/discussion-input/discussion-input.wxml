@@ -1,0 +1,4 @@
+<view class="input-container">
+  <input type="text" placeholder="请输入讨论内容" bindinput="setContent"></input>
+  <button bindtap="post">发布</button>
+</view>

@@ -1,0 +1,6 @@
+<view class="popup" wx:if="{{true}}">
+  <view class="content">
+    <input type="text" placeholder="请输入回复内容" bindinput="setContent"></input>
+    <button bindtap="reply">回复</button>
+  </view>
+</view>

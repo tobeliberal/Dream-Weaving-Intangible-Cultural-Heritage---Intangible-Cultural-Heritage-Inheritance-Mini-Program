@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/my/my",
+    "pages/home/home",
+    "pages/shop/shop" ,
+    "pages/ai/ai",
+    "pages/childPage1/childPage1",
+    "pages/childPage2/childPage2",
+    "pages/childPage3/childPage3",
+    "pages/childPage4/childPage4",
+    "pages/childPage5/childPage5",
+    "pages/childPage6/childPage6",
+    "pages/yijian/index",
+    "pages/userInfo/index",
+    "pages/ai/index",
+    "pages/feedback/index",
+    "pages/productDetail/productDetail"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "小程序需要使用您的位置信息 已确认您的采样地址"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "梦织非遗",
+    "navigationBarBackgroundColor": "#D2691E",
+    "enablePullDownRefresh": true,
+    "backgroundColor": "#D2691E",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "/static/image/home.png",
+        "selectedIconPath": "/static/image/home choose.png"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "在线AI",
+        "iconPath": "/static/image/AI.png",
+        "selectedIconPath": "/static/image/AIchoose.png"
+      },
+      {  
+        "pagePath": "pages/shop/shop",  
+        "text": "商店",  
+        "iconPath": "/static/image/商店.png",  
+        "selectedIconPath": "/static/image/商店点击.png"  
+      },  
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/static/image/my.png",
+        "selectedIconPath": "/static/image/my choose.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPermissions": {
+    "userLocation": true
+  }
+}

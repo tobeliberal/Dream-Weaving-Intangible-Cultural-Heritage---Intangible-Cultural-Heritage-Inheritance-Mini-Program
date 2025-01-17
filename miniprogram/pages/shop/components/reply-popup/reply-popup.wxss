@@ -1,0 +1,38 @@
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  width: 80%;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-radius: 10rpx;
+}
+
+input {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  border-radius: 40rpx; /* 设置输入框的圆角半径为40rpx */
+  background-color: #f2f2f2; /* 可以添加背景颜色，使输入框更加明显 */
+  margin-bottom: 20rpx; /* 添加一些间距，使按钮不会紧贴输入框 */
+}
+
+button {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background-color: #007AFF;
+  color: #ffffff;
+  border-radius: 40rpx; /* 保持按钮和输入框的圆角风格一致 */
+}

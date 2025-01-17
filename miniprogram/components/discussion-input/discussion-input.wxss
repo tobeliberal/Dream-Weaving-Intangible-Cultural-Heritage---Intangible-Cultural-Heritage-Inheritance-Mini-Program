@@ -1,0 +1,29 @@
+.input-container {
+  display: flex;
+  padding: 20rpx;
+  background-color: #ffffff;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+input {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  border-radius: 40rpx;
+  background-color: #f2f2f2;
+}
+
+button {
+  width: 100rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background-color: #007AFF;
+  color: #ffffff;
+  border-radius: 40rpx;
+  margin-left: 20rpx;
+}

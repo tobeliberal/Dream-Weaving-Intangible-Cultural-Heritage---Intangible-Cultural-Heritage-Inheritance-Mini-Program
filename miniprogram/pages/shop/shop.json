@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "社区讨论",
+  "navigationBarBackgroundColor": "#ffffff",
+  "backgroundColor": "#eeeeee",
+  "usingComponents": {
+    "discussion-input": "/components/discussion-input/discussion-input",
+    "reply-popup": "/components/reply-popup/reply-popup"
+  }
+}
