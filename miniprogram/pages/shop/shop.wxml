@@ -5,80 +5,142 @@
     <input type="text" placeholder="搜索讨论" />
   </view>
 
-<view class="discussion-modules">
-  <!-- 剪纸讨论模块 -->
-  <view class="discussion-module" bindtap="navigateToDiscussion" data-type="paper-cutting">
-    <image src="/static/image/剪纸神龙翱翔.png" class="discussion-image"></image>
-    <view class="discussion-info">
-      <text class="discussion-title">剪纸讨论</text>
-      <text class="discussion-description">分享剪纸技巧和作品</text>
+  <view class="discussion-modules">
+    <!-- Existing modules -->
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="paper-cutting">
+      <image src="/static/image/剪纸神龙翱翔.png" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">剪纸讨论</text>
+        <text class="discussion-description">剪纸是一种用剪刀在纸上剪刻图案的传统艺术，用于装饰和点缀生活。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/image/剪纸.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="paper-cutting">
+   <image src="{{likes['paper-cutting'] ? '/static/icons/爱心点赞.png'  : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+</button>
+      </view>
     </view>
-    <view class="action-buttons">
-      <button class="join-button">
-        <image src="/static/image/剪纸.png" class="button-icon"></image>加入
+
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="clay-sculpture">
+      <image src="/static/image/泥塑.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">泥塑讨论</text>
+        <text class="discussion-description">泥塑是用泥土捏塑成各种人物、动物造型的传统工艺</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/泥塑.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="clay-sculpture">
+      <image src="{{likes['clay-sculpture'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+</button>
+      </view>
+    </view>
+
+    <view class="discussion-module second-row-first" bindtap="navigateToDiscussion" data-type="opera">
+      <image src="/static/image/戏曲.jpeg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">戏曲讨论</text>
+        <text class="discussion-description">戏曲是一种综合唱、念、做、打的舞台表演艺术，是中国非物质文化遗传之一。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/image/戏曲.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="opera">
+  <image src="{{likes['opera'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+</button>
+      </view>
+    </view>
+
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="other-heritage">
+      <image src="/static/image/针灸.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">针灸讨论</text>
+        <text class="discussion-description">针灸是中国传统医学的重要组成部分，通过针刺和艾灸刺激人体穴位，达到治疗疾病、调理身体的目的。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/针灸.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="other-heritage">
+       <image src="{{likes['other-heritage'] ? '/static/icons/爱心点赞.png'  : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+    </button>
+      </view>
+    </view>
+
+    <!-- New modules -->
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="shadow-puppetry">
+      <image src="/static/image/皮影1.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">皮影戏讨论</text>
+        <text class="discussion-description">皮影戏是一种用皮革刻制人物，借灯光投影表演的传统艺术。它融汇了戏剧、木偶戏和剪纸艺术的精髓，以独特的表演形式和浓厚的文化内涵。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/提线木偶.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="shadow-puppetry">
+    <image src="{{likes['shadow-puppetry'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+</button>
+      </view>
+    </view>
+
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="sugar-painting">
+      <image src="/static/image/糖画.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">糖画讨论</text>
+        <text class="discussion-description">糖画是用熔化的糖汁绘制各种图案的传统艺术。它不仅是一种可食用的艺术品，更承载着几代人的童年梦想与欢乐时光。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/棒棒糖.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="sugar-painting">
+    <image src="{{likes['sugar-painting'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
+</button>
+      </view>
+    </view>
+
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="face-changing">
+      <image src="/static/image/变脸.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">变脸讨论</text>
+        <text class="discussion-description">变脸是川剧的一种特技，演员在表演过程中通过迅速更换面具，展示不同的角色性格。变脸道具主要是面具，通常采用丝绸、纸浆等材料制成，色彩鲜艳，造型各异。</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/变脸.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="face-changing">
+        <image src="{{likes['face-changing'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
       </button>
-      <button class="like-button" bindtap="toggleLike" data-type="paper-cutting">
-        <image src="/static/icons/爱心点赞.png" class="button-icon"></image>喜欢
+      </view>
+    </view>
+
+    <view class="discussion-module" bindtap="navigateToDiscussion" data-type="other-heritage-2">
+      <image src="/static/image/综合其他.jpg" class="discussion-image"></image>
+      <view class="discussion-info">
+        <text class="discussion-title">其他非物质文化遗产讨论</text>
+        <text class="discussion-description">非物质文化遗产项目不仅能够帮助残疾人学习新技能，还能增强他们的自信心和就业能力，同时也有助于传承和保护中国的传统文化</text>
+      </view>
+      <view class="action-buttons">
+        <button class="join-button">
+          <image src="/static/icons/加入讨论.png" class="button-icon"></image>加入
+        </button>
+        <button class="like-button" bindtap="toggleLike" data-type="other-heritage-2">
+    <image src="{{likes['other-heritage-2'] ? '/static/icons/爱心点赞.png' : '/static/icons/爱心未点赞.png'}}" class="button-icon"></image>喜欢
       </button>
+      </view>
     </view>
   </view>
 
-  <!-- 泥塑讨论模块 -->
-  <view class="discussion-module" bindtap="navigateToDiscussion" data-type="clay-sculpture">
-    <image src="/static/image/泥塑.jpg" class="discussion-image"></image>
-    <view class="discussion-info">
-      <text class="discussion-title">泥塑讨论</text>
-      <text class="discussion-description">探讨泥塑艺术和创作</text>
-    </view>
-    <view class="action-buttons">
-      <button class="join-button">
-        <image src="/static/icons/泥塑.png" class="button-icon"></image>加入
-      </button>
-      <button class="like-button" bindtap="toggleLike" data-type="clay-sculpture">
-        <image src="/static/icons/爱心未点赞.png" class="button-icon"></image>喜欢
-      </button>
-    </view>
+  <view class="post-discussion-module">
+    <input type="text" placeholder="发表你的讨论" bindinput="setNewDiscussionContent" />
+    <button bindtap="postNewDiscussion">
+      <image src="/static/icons/发布.png" class="button-icon"></image>发布
+    </button>
   </view>
-
-  <!-- 戏曲讨论模块 -->
-  <view class="discussion-module second-row-first" bindtap="navigateToDiscussion" data-type="opera">
-    <image src="/static/image/戏曲.jpeg" class="discussion-image"></image>
-    <view class="discussion-info">
-      <text class="discussion-title">戏曲讨论</text>
-      <text class="discussion-description">交流戏曲文化和表演</text>
-    </view>
-    <view class="action-buttons">
-      <button class="join-button">
-        <image src="/static/image/戏曲.png" class="button-icon"></image>加入
-      </button>
-      <button class="like-button" bindtap="toggleLike" data-type="opera">
-        <image src="/static/icons/爱心点赞.png" class="button-icon"></image>喜欢
-      </button>
-    </view>
-  </view>
-
-  <!-- 其他非物质文化遗产讨论模块 -->
-  <view class="discussion-module" bindtap="navigateToDiscussion" data-type="other-heritage">
-    <image src="/static/image/其他.jpg" class="discussion-image"></image>
-    <view class="discussion-info">
-      <text class="discussion-title">其他非物质文化遗产讨论</text>
-      <text class="discussion-description">涵盖多种非物质文化遗产</text>
-    </view>
-    <view class="action-buttons">
-      <button class="join-button">
-        <image src="/static/icons/其他.png" class="button-icon"></image>加入
-      </button>
-      <button class="like-button" bindtap="toggleLike" data-type="other-heritage">
-        <image src="/static/icons/爱心未点赞.png" class="button-icon"></image>喜欢
-      </button>
-    </view>
-  </view>
-</view>
-<view class="post-discussion-module">
-  <input type="text" placeholder="发表你的讨论" bindinput="setNewDiscussionContent" />
-  <button bindtap="postNewDiscussion">
-    <image src="/static/icons/发布.png" class="button-icon"></image>发布
-  </button>
-
-</view>
 </view>

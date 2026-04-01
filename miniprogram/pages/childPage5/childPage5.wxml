@@ -1,2 +1,70 @@
-<!--pages/childPage5/childPage5.wxml-->
-<text>pages/childPage5/childPage5.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <image class="icon" src="/images/刺绣.jpg" mode="aspectFill" />
+    <text class="title">刺绣技艺</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="content-section">
+  <!-- 技艺简介 -->
+  <text class="section-title">‖ 技艺简介</text>
+  <text class="section-content">
+    刺绣是以蚕丝线为媒材，在绸缎基底上运用43种针法（ISO 20723标准）的二维艺术。核心工艺包含：
+  1. 丝线处理：分劈至1/64细度（直径约0.01mm）
+  2. 针法体系：平针（基础）、套针（渐变）、滚针（轮廓）、打籽（立体）四大类
+  3. 配色规范：采用天然植物染料（苏木/靛蓝/栀子）的128色系统
+  代表作品《姑苏繁华图》双面绣获2015年米兰世博会金奖
+  </text>
+
+  <!-- 历史传承 -->
+  <text class="section-title">‖ 历史沿革</text>
+  <view class="timeline">
+    <view class="era">
+    <text class="era-date">商代（前1600-1046年）</text>
+    <text class="era-event">河南安阳妇好墓出土锁绣残片（现存殷墟博物馆）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">汉代（前202-220年）</text>
+    <text class="era-event">马王堆汉墓出土信期绣乘云绣（国家博物馆藏）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">明清时期</text>
+    <text class="era-event">形成苏绣（平）、湘绣（鬅）、蜀绣（衣）、粤绣（金）四大体系</text>
+  </view>
+</view>
+
+  <!-- 技艺特点 -->
+  <text class="section-title">‖ 核心三诀</text>
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feature-tag">针法诀</text>
+    <text>「平针走直线（间距0.3mm），套针分三批（色阶差＞15%）」针脚密度≥300针/平方厘米</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">用色诀</text>
+    <text>「远看颜色近看花」遵循孟塞尔色彩体系（色相差＞2级）</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">构图诀</text>
+    <text>「疏能跑马，密不透风」留白区域占比20-40%（黄金分割比例）</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 作品展示 -->
+  <view class="works-section">
+    <text class="section-title">代表作品</text>
+    <scroll-view scroll-x class="works-scroll">
+      <block wx:for="{{projectData.works}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          class="work-image" 
+          mode="aspectFill"
+          bindtap="previewImage" 
+          data-src="{{item}}"
+        />
+      </block>
+    </scroll-view>
+  </view>
+</view>

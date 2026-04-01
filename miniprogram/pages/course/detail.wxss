@@ -1,0 +1,169 @@
+/* pages/course/detail.wxss */
+.container {
+  background: #f8f9fa;
+  padding-bottom: 120rpx;
+}
+
+.course-cover-container {
+  width: 100%;
+  height: 0;
+  padding-top: 60%;
+  position: relative;
+  margin-top: -200rpx;
+}
+
+.course-cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.course-meta {
+  padding: 30rpx;
+  background: #fff;
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 20rpx;
+}
+
+.teacher-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.avatar {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 26rpx;
+}
+
+.divider {
+  margin: 0 15rpx;
+}
+
+.course-content {
+  margin-top: 20rpx;
+  background: #fff;
+  padding: 30rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: block;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 34rpx;
+  background: #2d8cf0;
+}
+
+.description {
+  color: #666;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.chapters {
+  padding-bottom: 140rpx;
+}
+
+.chapter {
+  background: #fff;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #eee;
+  display: flex;
+  align-items: center;
+}
+
+.chapter:last-child {
+  border-bottom: none;
+}
+
+.index {
+  color: #999;
+  font-size: 28rpx;
+  margin-right: 30rpx;
+}
+
+.chapter .title {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  margin: 0;
+}
+
+.duration {
+  color: #666;
+  font-size: 26rpx;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 30rpx;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 -4rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.start-btn {
+  background: #2d8cf0;
+  color: white;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  width: 100%;
+  max-width: 560rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.start-btn {
+  background: #2d8cf0;
+  color: white;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  width: 100%;
+  max-width: 560rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+

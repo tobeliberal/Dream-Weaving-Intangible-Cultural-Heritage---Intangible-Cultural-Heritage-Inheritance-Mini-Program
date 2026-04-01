@@ -1,0 +1,47 @@
+<!-- pages/course/detail.wxml -->
+<view class="container">
+  <!-- 课程封面 -->
+  <view class="course-cover-container">
+  <image src="{{course.cover}}" class="course-cover" mode="aspectFill" />
+</view>
+  
+  <!-- 课程基本信息 -->
+  <view class="course-meta">
+    <text class="title">{{course.title}}</text>
+    <view class="teacher-info">
+      <image src="/images/avatar-default.png" class="avatar" />
+      <text class="name">{{course.teacher}}</text>
+    </view>
+    <view class="stats">
+      <text class="students">👥 {{course.students}}人已加入</text>
+      <text class="divider">|</text>
+      <text class="rating">⭐ {{course.rating || 4.8}}分</text>
+    </view>
+  </view>
+
+  <!-- 课程详情内容 -->
+  <view class="course-content">
+    <view class="section">
+      <text class="section-title">课程简介</text>
+      <text class="description">{{course.description}}</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">课程章节（{{course.chapters.length}}节）</text>
+      <view class="chapters">
+        <block wx:for="{{course.chapters}}" wx:key="index">
+          <view class="chapter">
+            <text class="index">第{{index + 1}}节</text>
+            <text class="title">{{item.title}}</text>
+            <text class="duration">{{item.duration}}分钟</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer">
+    <button class="start-btn" bindtap="startLearning">立即学习</button>
+  </view>
+</view>

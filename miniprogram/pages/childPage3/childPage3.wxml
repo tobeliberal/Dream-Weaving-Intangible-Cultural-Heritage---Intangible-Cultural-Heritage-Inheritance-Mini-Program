@@ -1,2 +1,70 @@
-<!--pages/childPage3/childPage3.wxml-->
-<text>pages/childPage3/childPage3.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <image class="icon" src="/images/纸鸢.jpg" mode="aspectFill" />
+    <text class="title">纸鸢技艺</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="content-section">
+  <!-- 技艺简介 -->
+  <text class="section-title">‖ 技艺简介</text>
+  <text class="section-content">
+    纸鸢制作是融合空气动力学与工艺美学的系统工程，核心技术参数包括：
+  1. 结构设计：长宽比1:0.618（黄金比例），抗风等级≥5级（17m/s）
+  2. 材料规范：采用3年生淡竹（密度0.78g/cm³），蒙面材料透风率＜15%
+  3. 工艺标准：扎架误差≤1mm，对称偏差＜0.5°
+  代表作品「九龙巨型风筝」获吉尼斯世界纪录认证（面积680㎡）
+  </text>
+
+  <!-- 历史传承 -->
+  <text class="section-title">‖ 历史沿革</text>
+  <view class="timeline">
+    <view class="era">
+    <text class="era-date">春秋时期（前770-476）</text>
+    <text class="era-event">《墨子·鲁问》记载公输班制木鸢窥城</text>
+  </view>
+  <view class="era">
+    <text class="era-date">唐代（618-907）</text>
+    <text class="era-event">《全唐文》载风筝传递军事情报</text>
+  </view>
+  <view class="era">
+    <text class="era-date">现代</text>
+    <text class="era-event">潍坊风筝节（1984始）成为世界最大风筝盛会</text>
+  </view>
+</view>
+
+  <!-- 技艺特点 -->
+  <text class="section-title">‖ 核心三诀</text>
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feature-tag">扎架诀</text>
+    <text>「主骨用竹需径粗8-12mm，辅骨弯曲度≤15°」热弯定型温度120±5℃</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">平衡诀</text>
+    <text>「三线定位夹角32°，尾缀长度=主体长度×1.618」</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">绘色诀</text>
+    <text>「矿物颜料（石青/朱砂）占比≥70%，色牢度4级以上」</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 作品展示 -->
+  <view class="works-section">
+    <text class="section-title">代表作品</text>
+    <scroll-view scroll-x class="works-scroll">
+      <block wx:for="{{projectData.works}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          class="work-image" 
+          mode="aspectFill"
+          bindtap="previewImage" 
+          data-src="{{item}}"
+        />
+      </block>
+    </scroll-view>
+  </view>
+</view>

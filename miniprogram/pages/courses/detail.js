@@ -1,4 +1,4 @@
-// pages/yijian/index.js
+// pages/courses/detail.js
 Page({
 
   /**

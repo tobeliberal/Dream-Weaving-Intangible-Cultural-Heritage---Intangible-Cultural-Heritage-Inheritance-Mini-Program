@@ -1,1 +1,137 @@
 /* pages/feedback/index.wxss */
+.container {
+  padding: 30rpx;
+  background: #f8f9fa;
+  min-height: 60vh;
+}
+
+.page-header {
+  padding: 40rpx 0;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 28rpx;
+  margin-top: 12rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+}
+
+.label {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.textarea {
+  width: 600rpx;
+  height: 180rpx;
+  font-size: 28rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.word-count {
+  display: block;
+  text-align: right;
+  color: #999;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+}
+
+.rate-container {
+  display: flex;
+  gap: 20rpx;
+}
+
+.rate-star {
+  font-size: 48rpx;
+  color: #ddd;
+  transition: color 0.3s;
+}
+
+.rate-star.active {
+  color: #ffd700;
+}
+
+.input {
+  width: 600rpx;
+  height: 70rpx;
+  padding: 0 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.upload-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.upload-btn, .image-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48rpx;
+  color: #666;
+}
+
+.image-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+}
+
+.delete-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  text-align: center;
+  line-height: 36rpx;
+  border-radius: 0 0 0 12rpx;
+}
+
+.submit-btn {
+  margin-top: 50rpx;
+  background: #2d8cf0;
+  color: white;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  height: 88rpx;
+  line-height: 68rpx;
+}
+
+.submit-btn-hover {
+  opacity: 0.9;
+}
+
+.submit-btn[disabled] {
+  background: #a0cfff;
+}

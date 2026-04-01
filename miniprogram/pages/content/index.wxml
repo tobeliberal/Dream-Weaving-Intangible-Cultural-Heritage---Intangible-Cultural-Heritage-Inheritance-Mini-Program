@@ -1,0 +1,10 @@
+<view class="background">
+  <view class="phone-list">
+    <block wx:for="{{emergencyPhones}}" wx:key="index">
+      <view class="phone-item" bindtap="makeCall" data-number="{{item.number}}">
+        <text>{{item.label}}</text>: <text class="phone-number">{{item.number}}</text>
+      </view>
+    </block>
+    <text>  邮箱：3541175630@qq.com</text>
+  </view>
+</view>

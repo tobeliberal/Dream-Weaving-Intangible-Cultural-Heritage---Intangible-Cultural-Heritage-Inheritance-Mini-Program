@@ -1,0 +1,25 @@
+.phone-list {
+  padding: 20px;
+  position: relative;
+  background-image: url('https://wx3.sinaimg.cn/mw690/0086zg9ugy1hsnbrdt4z2j30zu25ogr5.jpg'); /* 设置背景图 */
+  background-size: cover; /* 背景图覆盖整个容器 */
+  background-position: center; /* 背景图居中 */
+  background-repeat: no-repeat; /* 不重复背景图 */
+  min-height: 100vh; /* 确保容器至少占满整个视口高度 */
+}
+
+.phone-item {
+  margin-bottom: 10px;
+  padding: 1px;
+  background-color: rgba(241, 218, 218, 0.8); /* 半透明背景 */
+  border-radius: 4px;
+  cursor: pointer; /* 鼠标悬停时显示为可点击状态 */
+}
+
+.phone-item:active {
+  background-color: rgba(233, 233, 233, 0.8); /* 半透明的激活状态背景色 */
+}
+
+.phone-number {
+  color: #020702; /* 设置电话号码的颜色 */
+}

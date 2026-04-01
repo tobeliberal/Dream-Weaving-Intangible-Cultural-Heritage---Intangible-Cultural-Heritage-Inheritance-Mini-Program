@@ -1,2 +1,80 @@
 <!--pages/home/home.wxml-->
-<text>pages/home/home.wxml</text>
+<!-- index.wxml -->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input 
+    placeholder="搜索非遗技艺/作品/手艺人" 
+    placeholder-class="placeholder-style"
+    bindinput="onInput"
+    bindconfirm="onSearch"
+    value="{{searchKeyword}}"
+  />
+    <image src="/static/icons/搜索.png" class="search-icon" />
+  </view>
+
+
+  <view class="section">
+  <view class="section-header">
+    <text class="section-title">非遗分类</text>
+  </view>
+  
+  <scroll-view scroll-x class="category-scroll">
+    <view class="category-container">
+      <block wx:for="{{categories}}" wx:key="index">
+        <navigator 
+          url="{{item.pagePath}}" 
+          class="category-item"
+          hover-class="none">
+          <view class="icon-container">
+            <image src="{{item.icon}}" mode="aspectFit" />
+          </view>
+          <text class="category-name">{{item.name}}</text>
+        </navigator>
+      </block>
+    </view>
+  </scroll-view>
+</view>
+   <!-- 热门作品 -->
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">热门作品</text>
+    <navigator url="/pages/moreproducts/index" class="more">更多 ></navigator>
+  </view>
+  <view class="products-grid">
+    <block wx:for="{{hotProducts}}" wx:key="index">
+      <navigator url="/pages/products/detail?id={{item.id}}" class="product-item">
+        <image src="{{item.cover}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="title">{{item.title}}</text>
+          <text class="author">{{item.author}}</text>
+          <view class="price-box">
+            <text class="price">¥{{item.price}}</text>
+            <text class="like">❤ {{item.likes}}</text>
+          </view>
+        </view>
+      </navigator>
+    </block>
+  </view>
+</view>
+
+  <!-- 最新课程 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新课程</text>
+      <navigator url="/pages/courses/courses" class="more">更多 ></navigator>
+    </view>
+    <scroll-view scroll-x class="course-scroll">
+      <block wx:for="{{courses}}" wx:key="index">
+        <navigator url="/pages/course/detail?id={{item.id}}" class="course-item">
+          <image src="{{item.cover}}" mode="aspectFill" />
+          <view class="course-info">
+            <text class="title">{{item.title}}</text>
+            <text class="teacher">{{item.teacher}}</text>
+            <text class="students">👥 {{item.students}}人学习</text>
+          </view>
+        </navigator>
+      </block>
+    </scroll-view>
+  </view>
+</view>

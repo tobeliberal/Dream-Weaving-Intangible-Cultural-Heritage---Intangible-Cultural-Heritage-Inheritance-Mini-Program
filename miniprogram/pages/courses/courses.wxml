@@ -1,0 +1,26 @@
+<!-- pages/courses/courses.wxml -->
+<view class="container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text class="title">全部课程</text>
+  </view>
+
+  <!-- 课程列表 -->
+  <scroll-view scroll-y class="course-list">
+    <block wx:for="{{courseList}}" wx:key="id">
+      <view class="course-item">
+        <image src="{{item.cover}}" class="cover" mode="aspectFill" />
+        <view class="info">
+          <text class="title">{{item.title}}</text>
+          <view class="meta">
+            <text class="teacher">{{item.teacher}}</text>
+            <text class="students">👥 {{item.students}}人学习</text>
+          </view>
+          <view class="tags">
+            <text wx:for="{{item.tags}}" wx:key="index" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

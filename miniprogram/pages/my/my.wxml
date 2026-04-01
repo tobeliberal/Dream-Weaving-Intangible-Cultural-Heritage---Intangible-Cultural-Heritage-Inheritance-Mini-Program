@@ -1,38 +1,72 @@
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    <!-- 用户信息区域 -->
-    <view class="userinfo">
-      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
-        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+<!-- index.wxml -->
+<view class="page-container">
+  <image 
+    src="/images/backgroundpicture.jpg" 
+    mode="aspectFill" 
+    class="background-image"
+  />
+  <scroll-view class="content-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="avatar-section">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
         </button>
-        <view class="nickname-wrapper">
-          <text class="nickname-label">昵称</text>
-          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onInputChange" />
-        </view>
-      </block>
-      <block wx:elif="{{!hasUserInfo}}">
-        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
-      </block>
-      <block wx:else>
-        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-      </block>
-    </view>
-    <!-- 功能列表和用户格言区域 -->
-    <view class="other-container">
-      <van-cell-group class="group">
-        <van-cell icon="contact-o" data-url="xinxi" title="关于我们" bind:tap="navigateTo" is-link />
-        <van-cell icon="label-o" data-url="zhishi" title="地震知识" bind:tap="zhishi" is-link />
-        <van-cell icon="phone-o" data-url="yijian" title="联系我们" bind:tap="yijian" is-link />
-        <van-cell icon="service-o" data-url="ai" title="在线 A I" bind:tap="ai" is-link />
-        <van-cell icon="chat-o" data-url="feedback" title="意见反馈" bind:tap="feedback" is-link />
-      <!--<van-cell icon="share-o"  title="分享朋友"  is-link />-->
-      </van-cell-group>
-      <view class="usermotto">
-        <text class="user-motto">{{motto}}</text>
+      </view>
+
+      <view class="user-info">
+        <block wx:if="{{!hasUserInfo}}">
+          <input class="nickname-input" 
+                 type="nickname" 
+                 placeholder="点击设置昵称"
+                 placeholder-class="placeholder-style"
+                 bindchange="onInputChange" />
+        </block>
+        <block wx:else>
+          <text class="nickname-text">{{userInfo.nickName || '微信用户'}}</text>
+          <text class="welcome-text">欢迎使用梦织非遗</text>
+        </block>
       </view>
     </view>
-  </view>
-</scroll-view>
+
+    <!-- 功能导航区域 -->
+    <view class="func-grid">
+      <van-cell-group border="{{false}}">
+        <van-cell title="AI对话助手" 
+                 icon="chat-o" 
+                 url="/pages/ai/ai"
+                 is-link
+                 link-type="switchTab"
+                 custom-class="func-cell"
+                 title-class="func-title" />
+        
+        <van-cell title="联系我们" 
+                 icon="guide-o" 
+                 bindtap="content"
+                 is-link
+                 custom-class="func-cell"
+                 title-class="func-title" />
+
+        <van-cell title="关于我们" 
+                 icon="info-o" 
+                 bindtap="aboutus"
+                 is-link
+                 custom-class="func-cell"
+                 title-class="func-title" />
+
+        <van-cell title="意见反馈" 
+                 icon="comment-o" 
+                 bindtap="feedback"
+                 is-link
+                 custom-class="func-cell"
+                 title-class="func-title" />
+      </van-cell-group>
+    </view>
+
+    <!-- 功能提示 -->
+    <view class="tips-card">
+      <image class="tips-icon" src="/images/icon-lightbulb.png" />
+      <text class="tips-text">已为您准备好多种非遗服务，点击导航栏按钮立即体验</text>
+    </view>
+  </scroll-view>
+</view>

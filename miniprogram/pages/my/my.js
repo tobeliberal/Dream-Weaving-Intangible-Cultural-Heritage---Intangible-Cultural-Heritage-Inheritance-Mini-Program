@@ -62,27 +62,31 @@ ai: function(event) {
       }
     });
   },
-
-  navigateTo() {
+aboutus() {
     wx.navigateTo({
-      url: '/pages/xinxi/index',
+      url: '/pages/aboutus/index',
     });
   },
-
-  zhishi() {
+content() {
     wx.navigateTo({
-      url: '/pages/zhishi/index',
+      url: '/pages/content/index',
     });
   },
-
-  yijian() {
-    wx.navigateTo({
-      url: '/pages/yijian/index',
-    });
-  },
-  feedback() {
+feedback() {
     wx.navigateTo({
       url: '/pages/feedback/index',
     });
   },
+  onLoad() {
+    // 图片加载测试
+    wx.getImageInfo({
+      src: '/images/backgroundpicture.jpg',
+      success: (res) => {
+        console.log('✅ 图片加载成功', res)
+      },
+      fail: (err) => {
+        console.error('❌ 图片加载失败', err)
+      }
+    })
+  }
 });

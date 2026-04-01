@@ -1,2 +1,70 @@
-<!--pages/childPage4/childPage4.wxml-->
-<text>pages/childPage4/childPage4.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <image class="icon" src="/images/漆器.jpg" mode="aspectFill" />
+    <text class="title">纸鸢技艺</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="content-section">
+  <!-- 技艺简介 -->
+  <text class="section-title">‖ 技艺简介</text>
+  <text class="section-content">
+    漆器是以天然大漆（生漆固含量≥65%）为涂料的多层复合工艺，核心技术体系包含：
+  1. 胎体制作：木胎（松木/楠木）、夹纻胎（麻布层数≥5）、金属胎（铜/锡合金）
+  2. 髹漆工艺：单件作品上漆30-100层（每层厚度0.08-0.12mm）
+  3. 装饰技法：剔红（漆层厚3mm）、螺钿（镶嵌精度0.1mm）、莳绘（金粉粒径≤50μm）
+  代表作品「紫禁城金銮殿宝座」使用罩金髹工艺，含金量达98%
+  </text>
+
+  <!-- 历史传承 -->
+  <text class="section-title">‖ 历史沿革</text>
+  <view class="timeline">
+    <view class="era">
+      <text class="era-date">新石器时代（约8000年前）</text>
+    <text class="era-event">浙江跨湖桥遗址出土漆弓（碳十四测年BP 7960±100）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">战国时期（前475-221）</text>
+    <text class="era-event">曾侯乙墓出土彩绘漆棺（中国国家博物馆藏）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">唐代（618-907）</text>
+    <text class="era-event">鉴真东渡携带漆艺技法（日本正仓院现存唐代漆器）</text>
+  </view>
+</view>
+
+  <!-- 技艺特点 -->
+  <text class="section-title">‖ 核心三诀</text>
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feature-tag">选料诀</text>
+    <text>「漆液比重1.08-1.12g/cm³，含漆酚≥70%（折光仪检测）」</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">髹漆诀</text>
+    <text>「夏制胎冬上漆，温度25±2℃湿度80±5%（恒温恒湿系统）」</text>
+  </view>
+  <view class="feature-item">
+    <text class="feature-tag">装饰诀</text>
+    <text>「剔犀刀入漆层2.8±0.2mm，螺钿镶嵌误差≤0.05mm」</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 作品展示 -->
+  <view class="works-section">
+    <text class="section-title">代表作品</text>
+    <scroll-view scroll-x class="works-scroll">
+      <block wx:for="{{projectData.works}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          class="work-image" 
+          mode="aspectFill"
+          bindtap="previewImage" 
+          data-src="{{item}}"
+        />
+      </block>
+    </scroll-view>
+  </view>
+</view>

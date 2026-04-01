@@ -1,0 +1,6 @@
+<!-- webview.wxml -->
+<view wx:if="{{loading}}" class="loading">
+  <image src="/static/loading.gif" class="loading-icon"/>
+  <text>正在加载搜索结果...</text>
+</view>
+<web-view src="{{url}}" wx:else></web-view>

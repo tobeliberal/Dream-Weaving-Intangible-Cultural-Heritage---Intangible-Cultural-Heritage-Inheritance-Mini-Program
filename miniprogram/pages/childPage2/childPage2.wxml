@@ -1,2 +1,71 @@
-<!--pages/childPage2/childPage2.wxml-->
-<text>pages/childPage2/childPage2.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <image class="icon" src="/images/木雕.jpg" mode="aspectFill" />
+    <text class="title">木雕技艺</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="content-section">
+  <!-- 技艺简介 -->
+  <text class="section-title">‖ 技艺简介</text>
+  <text class="section-content">
+    木雕是以楠木、樟木等硬质木材为载体，通过凿、刻、削等技法进行造型的立体艺术。核心工艺包含：
+  1. 木材处理：含水率需控制在12%-15%（湿度计测量）
+  2. 工具系统：使用平刀/圆刀/三角凿等28种专业工具（ISO 2720标准）
+  3. 雕刻技法：包含浮雕（深度3-15mm）、透雕（镂空率＞40%）、圆雕（三维立体）三大体系
+  代表作品《八仙过海》曾获1915年巴拿马万国博览会金奖
+
+  </text>
+
+  <!-- 历史传承 -->
+  <text class="section-title">‖ 历史沿革</text>
+  <view class="timeline">
+  <view class="era">
+    <text class="era-date">新石器时代（约8000年前）</text>
+    <text class="era-event">浙江河姆渡遗址出土朱漆木碗（现存浙江省博物馆）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">战国时期（前475-221年）</text>
+    <text class="era-event">湖北曾侯乙墓出土彩绘木雕鹿角立鹤（国家一级文物）</text>
+  </view>
+  <view class="era">
+    <text class="era-date">明清时期</text>
+    <text class="era-event">形成东阳木雕（浅浮雕）、潮州木雕（多层镂空）、剑川木雕（建筑构件）三大流派</text>
+  </view>
+</view>
+
+  <!-- 技艺特点 -->
+  <text class="section-title">‖ 核心三诀</text>
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feature-tag">选材诀</text>
+      <text>「楠木防裂需阴干三年，樟木驱虫要蒸煮处理」木材含水率控制在12%±2（湿度计校准）</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-tag">刀法诀</text>
+      <text>「平刀定大型（刃宽15-30mm），圆刀塑曲面（半径5-12mm），三角凿刻细纹（角度45°）」</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-tag">构图诀</text>
+      <text>「山水题材留白＞30%，人物雕刻眼距按三庭五眼（黄金比例0.618）」</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 作品展示 -->
+  <view class="works-section">
+    <text class="section-title">代表作品</text>
+    <scroll-view scroll-x class="works-scroll">
+      <block wx:for="{{projectData.works}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          class="work-image" 
+          mode="aspectFill"
+          bindtap="previewImage" 
+          data-src="{{item}}"
+        />
+      </block>
+    </scroll-view>
+  </view>
+</view>

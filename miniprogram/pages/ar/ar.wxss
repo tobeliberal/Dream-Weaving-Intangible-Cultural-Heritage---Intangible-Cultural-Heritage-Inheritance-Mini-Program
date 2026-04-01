@@ -1,0 +1,43 @@
+/* pages/ar/ar.wxss */
+
+.ar-canvas {
+  width: 100%;
+  height: 60vh;
+}
+
+.control-panel {
+  padding: 20rpx;
+  background: #f5f5f5;
+}
+
+.parts-list {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.part-item {
+  display: inline-block;
+  margin-right: 20rpx;
+}
+
+.part-icon {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.draw-area {
+  position: relative;
+  margin-top: 20rpx;
+}
+
+.draw-canvas {
+  width: 300px;
+  height: 300px;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.clear-btn {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+}

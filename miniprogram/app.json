@@ -2,7 +2,7 @@
   "pages": [
     "pages/my/my",
     "pages/home/home",
-    "pages/shop/shop" ,
+    "pages/shop/shop",
     "pages/ai/ai",
     "pages/childPage1/childPage1",
     "pages/childPage2/childPage2",
@@ -10,11 +10,19 @@
     "pages/childPage4/childPage4",
     "pages/childPage5/childPage5",
     "pages/childPage6/childPage6",
-    "pages/yijian/index",
+    "pages/aboutus/index",
+    "pages/content/index",
+    "pages/webview/webview",
+    "pages/course/detail",
+    "pages/courses/courses",
     "pages/userInfo/index",
     "pages/ai/index",
     "pages/feedback/index",
-    "pages/productDetail/productDetail"
+    "pages/productDetail/productDetail",
+    "pages/products/detail",
+    "pages/moreproducts/index",
+    "pages/products/detail/pay",
+    "pages/ar/ar"
   ],
   "permission": {
     "scope.userLocation": {
@@ -46,18 +54,25 @@
         "iconPath": "/static/image/AI.png",
         "selectedIconPath": "/static/image/AIchoose.png"
       },
-      {  
-        "pagePath": "pages/shop/shop",  
-        "text": "商店",  
-        "iconPath": "/static/image/商店.png",  
-        "selectedIconPath": "/static/image/商店点击.png"  
-      },  
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "社区",
+        "iconPath": "/static/image/社区.png",
+        "selectedIconPath": "/static/image/社区点击.png"
+      },
+      {
+        "pagePath": "pages/ar/ar",
+        "text": "在线制作",
+        "iconPath": "/static/image/ar.jpg",
+        "selectedIconPath": "/static/image/ar点击.jpg"
+      },
       {
         "pagePath": "pages/my/my",
         "text": "我的",
         "iconPath": "/static/image/my.png",
         "selectedIconPath": "/static/image/my choose.png"
       }
+   
     ]
   },
   "style": "v2",

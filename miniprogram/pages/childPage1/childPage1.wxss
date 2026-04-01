@@ -1,1 +1,92 @@
-/* pages/childPage1/childPage1.wxss */
+/* 公共样式 */
+.container {
+  padding: 70rpx;
+  background-size: 400rpx auto;
+  min-height: 100vh;
+}
+
+/* 头部样式 */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.icon {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+}
+
+.title {
+  font-size: 70rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 内容容器 */
+.content-section {
+  padding: 32rpx;
+  background: #fff;
+}
+
+.section-title {
+  display: block;
+  color: #c0392b;
+  font-size: 34rpx;
+  margin: 40rpx 0 20rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.section-content {
+  font-size: 30rpx;
+  color: #444;
+  line-height: 1.8;
+  text-indent: 2em;
+}
+
+/* 特色列表 */
+.feature-list {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.feature-item {
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  border-left: 6rpx solid #e74c3c;
+}
+
+.feature-tag {
+  display: block;
+  color: #e74c3c;
+  font-size: 28rpx;
+  margin-bottom: 8rpx;
+  font-family: "楷体";
+}
+
+/* 作品展示 */
+.works-section {
+  background: #fff;
+  padding: 12rpx;
+  border-radius: 16rpx;
+}
+
+.works-scroll {
+  white-space: nowrap;
+  margin-top: 10rpx;
+}
+
+.work-image {
+  width: 200rpx;
+  height: 260rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}

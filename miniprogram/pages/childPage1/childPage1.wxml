@@ -1,2 +1,58 @@
-<!--pages/childPage1/childPage1.wxml-->
-<text>pages/childPage1/childPage1.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <image class="icon" src="/images/泥塑.jpg" mode="aspectFill" />
+    <text class="title">泥塑技艺</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="content-section">
+  <!-- 技艺简介 -->
+  <text class="section-title">‖ 技艺简介</text>
+  <text class="section-content">
+    泥塑是以天然黏土为主要原料，经选土、炼泥、捏塑、阴干、烧制等十二道工序完成的立体造型艺术。传统技法包含「捏、镶、贴、塑」四绝，匠人仅凭竹刀、木槌等简易工具，即可塑造出高度写意的艺术形象，代表作《大阿福》曾获巴拿马国际博览会金奖。
+  </text>
+
+  <!-- 历史传承 -->
+  <text class="section-title">‖ 历史沿革</text>
+  <text class="section-content">
+    新石器时代（约7000年前）：陕西半坡遗址出土陶塑人面像
+    汉代（前202-220年）：陪葬陶俑制作技艺成熟，徐州狮子山楚王陵出土兵马俑
+    唐代（618-907年）：宗教造像鼎盛期，敦煌莫高窟第45窟泥塑菩萨像
+    明清时期：无锡惠山泥人形成产业化生产
+  </text>
+
+  <!-- 技艺特点 -->
+  <text class="section-title">‖ 核心三绝</text>
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feature-tag">造型诀</text>
+      <text>「三分塑，七分彩」强调彩绘装饰性</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-tag">用色诀</text>
+      <text>「红要鲜、绿要娇、白要净」九色体系</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-tag">传神诀</text>
+      <text>「文人一根钉，武夫一张弓」动态捕捉</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 作品展示 -->
+  <view class="works-section">
+    <text class="section-title">代表作品</text>
+    <scroll-view scroll-x class="works-scroll">
+      <block wx:for="{{projectData.works}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          class="work-image" 
+          mode="aspectFill"
+          bindtap="previewImage" 
+          data-src="{{item}}"
+        />
+      </block>
+    </scroll-view>
+  </view>
+</view>

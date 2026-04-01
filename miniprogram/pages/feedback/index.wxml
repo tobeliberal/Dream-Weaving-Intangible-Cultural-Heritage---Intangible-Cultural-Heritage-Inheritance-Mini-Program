@@ -1,2 +1,81 @@
-<!--pages/feedback/index.wxml-->
-<text>pages/feedback/index.wxml</text>
+<!-- pages/feedback/index.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="title">意见反馈</text>
+    <text class="subtitle">您的建议是我们进步的动力</text>
+  </view>
+
+  <!-- 反馈表单 -->
+  <form bindsubmit="submitForm" class="feedback-form">
+    <!-- 问题描述 -->
+    <view class="form-item">
+      <text class="label">问题描述</text>
+      <textarea 
+        name="content"
+        placeholder="请详细描述您遇到的问题或建议（不少于10个字）"
+        maxlength="500" 
+        class="textarea"
+        value="{{formData.content}}"
+        bindinput="onContentInput"
+      ></textarea>
+      <text class="word-count">{{formData.content.length}}/500</text>
+    </view>
+
+    <!-- 评分组件 -->
+    <view class="form-item">
+      <text class="label">问题严重程度</text>
+      <view class="rate-container">
+        <view 
+          wx:for="{{[1,2,3,4,5]}}" 
+          wx:key="index"
+          class="rate-star {{index < formData.rating ? 'active' : ''}}"
+          bindtap="setRating"
+          data-rating="{{index + 1}}"
+        >★</view>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-item">
+      <text class="label">联系方式（选填）</text>
+      <input 
+        name="contact"
+        type="text"
+        placeholder="邮箱/手机号/微信"
+        class="input"
+        value="{{formData.contact}}"
+      />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <text class="label">相关截图（最多3张）</text>
+      <view class="upload-container">
+        <block wx:for="{{formData.images}}" wx:key="index">
+          <view class="image-preview">
+            <image src="{{item}}" class="preview-image" mode="aspectFill" />
+            <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+          </view>
+        </block>
+        <view 
+          wx:if="{{formData.images.length < 3}}"
+          class="upload-btn" 
+          bindtap="chooseImage"
+        >
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button 
+      formType="submit" 
+      class="submit-btn"
+      hover-class="submit-btn-hover"
+      disabled="{{isSubmitting}}"
+    >
+      {{isSubmitting ? '提交中...' : '提交反馈'}}
+    </button>
+  </form>
+</view>

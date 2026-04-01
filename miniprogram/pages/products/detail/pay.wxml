@@ -1,0 +1,62 @@
+<view class="pay-container">
+  <!-- 粉色框架 -->
+  <view class="pay-info-container">
+    <view class="pay-info-item">
+      <text>商品名称：</text>
+      <text>{{product.title}}</text>
+    </view>
+    <view class="pay-info-item">
+      <text>规格：</text>
+      <text>{{size}}</text>
+      <text>，颜色：</text>
+      <text>{{color}}</text>
+    </view>
+    <view class="pay-info-item">
+      <text>数量：</text>
+      <text>{{quantity}}</text>
+    </view>
+    <view class="pay-info-item">
+      <text>总价：</text>
+      <text>￥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 收件人信息 -->
+  <view class="recipient-info">
+    <view class="input-group">
+      <text>收件人姓名:</text>
+      <input class="input-field" placeholder="请输入收件人姓名" bindinput="onRecipientNameInput" />
+    </view>
+    <view class="input-group">
+      <text>联系电话  ：</text>
+      <input class="input-field" placeholder="请输入联系电话" bindinput="onRecipientPhoneInput" />
+    </view>
+    <view class="input-group">
+      <text>收货地址  ：</text>
+      <input class="input-field" placeholder="请输入收货地址" bindinput="onRecipientAddressInput" />
+    </view>
+  </view>
+
+  <!-- 确认按钮 -->
+  <button class="confirm-button" bindtap="confirmDetails">确认信息</button>
+
+  <!-- 支付方式选择和收款码图片 -->
+  <block wx:if="{{isDetailsConfirmed}}">
+    <view class="payment-method">
+      <text>请选择支付方式：</text>
+      <radio-group class="radio-group" bindchange="onPaymentMethodChange">
+        <label class="radio-label">
+          <radio value="wechat" checked="true" /> 微信支付
+        </label>
+        <label class="radio-label">
+          <radio value="alipay" /> 支付宝支付
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="pay-code">
+      <image class="pay-code-image" src="{{payCodeUrl}}" mode="aspectFit"></image>
+      <text class="pay-code-remark">请付款时，备注您的付款信息</text>
+    </view>
+  </block>
+</view>

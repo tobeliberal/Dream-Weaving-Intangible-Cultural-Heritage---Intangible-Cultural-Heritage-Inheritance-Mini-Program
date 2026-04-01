@@ -1,0 +1,157 @@
+/* pages/products/detail.wxss */
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  background: #f8f8f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 商品图片 */
+.product-image {
+  width: 100%;
+  height: 580rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 商品信息 */
+.product-info {
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.price {
+  font-size: 28rpx;
+  color: red;
+  margin-bottom: 10rpx;
+}
+.product-stock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10rpx;
+}
+
+.stock-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 5rpx;
+}
+.description {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 规格选择 */
+.specs {
+  width: 100%;
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.spec-selected {
+  font-size: 26rpx;
+  color: #666;
+  padding: 10rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 5rpx;
+}
+
+/* 数量选择 */
+.quantity {
+  width: 100%;
+  background: #fff;
+  padding: 10rpx;
+  border-radius: 15rpx;
+  margin-bottom: 2rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+}
+
+.counter button {
+  width: 50rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: center;
+  background: #f0f0f0;
+  border: none;
+  margin: 0 10rpx;
+  border-radius: 5rpx;
+}
+
+.counter text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 购买按钮 */
+.buttons {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.buttons button {
+  width: 48%;
+  height: 100rpx;
+  line-height: 80rpx;
+  text-align: center;
+  color: #fff;
+  border: none;
+  font-size: 28rpx;
+  border-radius: 10rpx;
+}
+
+.buttons .add-to-cart {
+  background: #e7ba23;
+}
+
+.buttons .buy-now {
+  background: #fc3908;
+}
+
+/* 图标样式 */
+.icons {
+  display: flex;
+  align-items: center;
+}
+.price-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+}
+.icon {
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 20rpx;
+}

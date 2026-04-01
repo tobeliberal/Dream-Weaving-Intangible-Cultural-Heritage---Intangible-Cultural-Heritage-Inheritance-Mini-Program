@@ -1,100 +1,136 @@
 /* index.wxss */
-page {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.scrollarea {
-  flex: 1;
-  overflow-y: auto;
-}
-
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%; /* 容器宽度填满页面 */
-  padding-top: 20px; /* 增加顶部间距，防止内容被状态栏遮挡 */
-  position: relative; /* 设置相对定位 */
-}
-
-.userinfo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #aaa;
-  width: 80%; /* 调整用户信息区域宽度 */
-  background-color: #fcd1bd; /* 设置浅蓝色背景 */
-  padding: 20px; /* 增加内边距 */
-  border-radius: 10px; /* 设置边框圆角 */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* 设置阴影效果 */
-  margin-top: 20px; /* 从顶部一定距离开始显示 */
-}
-
-.userinfo-avatar {
-  width: 150rpx; /* 调整头像大小 */
-  height: 150rpx; /* 调整头像大小 */
-  margin-bottom: 20rpx; /* 头像底部间距 */
-  border-radius: 50%;
-}
-
-.userinfo-nickname {
-  font-size: 20px; /* 调整昵称字体大小 */
-  margin-top: 10px;
-}
-
-.avatar-wrapper {
-  padding: 0;
-  width: 56px !important;
-  border-radius: 8px;
-  margin-top: 40px;
-  margin-bottom: 40px;
-}
-
-.avatar {
-  display: block;
-  width: 56px;
-  height: 56px;
-}
-
-.nickname-wrapper {
-  display: flex;
+.page-container {
   width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  border-top: .5px solid rgba(28, 113, 209, 0.1);
-  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
-  color: black;
+  height: 100%;
+  min-height: 100vh;
+  /* background-image: url('/images/backgroundpicture.jpg'); */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* 固定背景效果 */
 }
 
-.nickname-label {
-  width: 105px;
+.background-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; /* 确保背景图在底层 */
+}
+
+.content-scroll {
+  height: 100%;
+background: transparent;  /* 使滚动区域透明 */ 
+}
+
+/* 用户卡片 */
+.user-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  margin: 32rpx;
+  padding: 48rpx 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+}
+
+.avatar-section {
+  position: relative;
+  margin-right: 48rpx;
+}
+
+.avatar-btn {
+  width: 145rpx;
+  height: 256rpx;
+  border-radius: 0;  
+  overflow: hidden;
+  padding: 0;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0; 
+}
+
+.camera-icon {
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.user-info {
+  flex: 1;
 }
 
 .nickname-input {
-  flex: 1;
+  font-size: 36rpx;
+  color: #1a1a1a;
+  height: 56rpx;
+  line-height: 56rpx;
 }
 
-.group {
-  width: 100%; /* 调整功能列表宽度 */
-  position: absolute; /* 设置绝对定位 */
-  top: 60%; /* 定位到页面高度的50% */
-  transform: translateY(-50%); /* 垂直居中 */
+.placeholder-style {
+  color: #999;
 }
 
-.other-container {
-  width: 100%; /* 调整其他内容的宽度填满页面 */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 20px; /* 增加顶部间距 */
+.nickname-text {
+  font-size: 36rpx;
+  color: #1a1a1a;
+  font-weight: 500;
 }
 
-.usermotto {
-  width: 100%; /* 用户格言宽度填满页面 */
-  margin-top: 20px;
-  font-size: 14px;
+.welcome-text {
+  display: block;
+  font-size: 28rpx;
   color: #666;
-  text-align: center; /* 文本居中显示 */
+  margin-top: 16rpx;
+}
+
+/* 功能网格 */
+.func-grid {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 0 32rpx 32rpx;
+  overflow: hidden;
+}
+
+.func-cell {
+  padding: 32rpx !important;
+  transition: background 0.3s;
+}
+
+.func-cell:active {
+  background: #f8f9fa;
+}
+
+.func-title {
+  font-size: 32rpx !important;
+  color: #1a1a1a !important;
+}
+
+/* 提示卡片 */
+.tips-card {
+  background: #edf4ff;
+  border-radius: 32rpx;
+  margin: 0 rpx;
+  padding: 0rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tips-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 24rpx;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #4a72e5;
+  text-align: center; /* 文字居中 */
+  line-height: 1.6;
 }

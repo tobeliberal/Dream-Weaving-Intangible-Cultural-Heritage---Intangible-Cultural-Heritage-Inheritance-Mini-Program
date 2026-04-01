@@ -1,0 +1,35 @@
+<!-- pages/aboutus/index.wxml -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <text class="title">关于我们</text>
+  </view>
+
+  <!-- 主体内容 -->
+  <view class="content">
+    <image src="/images/团队.jpg" class="logo" />
+    
+    <view class="section">
+      <text class="section-title">🚀 团队简介</text>
+      <text class="section-text">
+        我们是来自太原科技大学的创新团队，本小程序由计算机科学与设计学院智能科学与技术的多名在校生组成。专注于将前沿技术与艺术设计相结合，致力于打造年轻化的数字解决方案。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">🌟 团队优势</text>
+      <view class="advantage-list">
+        <view class="advantage-item">
+          <text>年轻思维 · 创意无限</text>
+        </view>
+        <view class="advantage-item">
+          <text>技术前沿 · 快速迭代</text>
+        </view>
+      </view>
+    </view>
+    <view class="contact-section">
+      <text class="contact-title">📮 加入我们</text>
+      <text class="contact-info">邮箱：\n微信：</text>
+    </view>
+  </view>
+</view>

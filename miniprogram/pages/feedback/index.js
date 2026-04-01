@@ -1,66 +1,91 @@
 // pages/feedback/index.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    formData: {
+      content: '',
+      rating: 0,
+      contact: '',
+      images: []
+    },
+    isSubmitting: false
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  // 输入内容处理
+  onContentInput(e) {
+    this.setData({
+      'formData.content': e.detail.value.slice(0, 500)
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
+  // 设置评分
+  setRating(e) {
+    const rating = e.currentTarget.dataset.rating
+    this.setData({
+      'formData.rating': this.data.formData.rating === rating ? 0 : rating
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
+  // 选择图片
+  chooseImage() {
+    wx.chooseMedia({
+      count: 3 - this.data.formData.images.length,
+      mediaType: ['image'],
+      success: res => {
+        const tempFiles = res.tempFiles.map(file => file.tempFilePath)
+        this.setData({
+          'formData.images': [...this.data.formData.images, ...tempFiles]
+        })
+      }
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
+  // 删除图片
+  deleteImage(e) {
+    const index = e.currentTarget.dataset.index
+    const images = this.data.formData.images.filter((_, i) => i !== index)
+    this.setData({
+      'formData.images': images
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
+  // 提交表单
+  submitForm() {
+    if (!this.validateForm()) return
+    
+    this.setData({ isSubmitting: true })
+    
+    // 模拟提交到服务器
+    setTimeout(() => {
+      this.setData({ isSubmitting: false })
+      wx.showToast({
+        title: '提交成功',
+        icon: 'success',
+        complete: () => {
+          wx.navigateBack()
+        }
+      })
+    }, 1500)
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
+  // 表单验证
+  validateForm() {
+    const { content, rating } = this.data.formData
+    
+    if (!content.trim()) {
+      wx.showToast({ title: '请填写问题描述', icon: 'none' })
+      return false
+    }
+    
+    if (content.trim().length < 10) {
+      wx.showToast({ title: '描述至少10个字', icon: 'none' })
+      return false
+    }
+    
+    if (rating === 0) {
+      wx.showToast({ title: '请选择问题严重程度', icon: 'none' })
+      return false
+    }
+    
+    return true
   }
 })

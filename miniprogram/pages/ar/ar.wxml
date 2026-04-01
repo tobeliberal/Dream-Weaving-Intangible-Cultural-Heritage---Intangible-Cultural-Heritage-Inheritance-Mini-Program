@@ -1,0 +1,35 @@
+<!--pages/ar/ar.wxml-->
+<view class="container">
+  <!-- 3D AR视图 -->
+  <canvas id="webgl-canvas" type="webgl" class="ar-canvas"></canvas>
+  
+  <!-- 操作面板 -->
+  <view class="control-panel">
+    <!-- 部件选择 -->
+    <scroll-view class="parts-list" scroll-x>
+      <block wx:for="{{parts}}" wx:key="id">
+        <view class="part-item" bindtap="selectPart" data-id="{{item.id}}">
+          <image src="{{item.icon}}" class="part-icon"/>
+        </view>
+      </block>
+    </scroll-view>
+    
+    <!-- 模式切换 -->
+    <view class="mode-switch">
+      <button class="mode-btn {{mode==='3d'?'active':''}}" 
+              bindtap="switchMode" data-mode="3d">3D制作</button>
+      <button class="mode-btn {{mode==='draw'?'active':''}}" 
+              bindtap="switchMode" data-mode="draw">手绘制作</button>
+    </view>
+    
+    <!-- 手绘区域 -->
+    <view wx:if="{{mode === 'draw'}}" class="draw-area">
+      <canvas canvas-id="drawCanvas" 
+              class="draw-canvas"
+              bindtouchstart="startDrawing"
+              bindtouchmove="draw"
+              bindtouchend="endDrawing"></canvas>
+      <button class="clear-btn" bindtap="clearCanvas">清空画布</button>
+    </view>
+  </view>
+</view>
